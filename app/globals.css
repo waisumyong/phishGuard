@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+
+  --color-canvas: #0d1321;
+  --color-sidebar: #111827;
+  --color-panel: #1c2738;
+  --color-inset: #172335;
+  --color-stroke: #303e52;
+  --color-stroke-strong: #41516a;
+  --color-ink: #eff4fb;
+  --color-muted: #9baac0;
+  --color-soft: #bcc9dc;
+  --color-accent: #10b981;
+  --color-accent-hover: #32d39e;
+  --color-accent-text: #6be8bf;
+  --color-accent-inset: #12352f;
+  --color-amber: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-block: 1.5rem;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  button:not(:disabled), summary, select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-canvas);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-xl border border-stroke bg-panel;
+  }
+
+  .button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .button-secondary {
+    @apply border border-stroke bg-sidebar text-ink enabled:hover:border-stroke-strong enabled:hover:bg-inset;
+  }
+
+  .button-ghost {
+    @apply border border-stroke text-ink enabled:hover:border-stroke-strong enabled:hover:bg-inset;
+  }
+
+  .button-primary {
+    @apply border border-transparent bg-accent text-[#071c17] enabled:hover:bg-accent-hover;
+  }
+
+  .input-surface {
+    @apply min-h-11 min-w-0 rounded-lg border border-stroke bg-canvas text-ink transition-colors hover:border-stroke-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-muted;
+  }
+
+  .tile {
+    @apply inline-flex shrink-0 items-center justify-center rounded-lg;
+  }
+
+  .status-pill {
+    @apply inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-semibold leading-none;
+  }
+
+  .risk-tone {
+    color: var(--risk-fg);
+    background-color: var(--risk-bg);
+  }
+
+  [data-risk="safe"] {
+    --risk-color: #10b981;
+    --risk-fg: #7be6b2;
+    --risk-bg: #163b33;
+  }
+
+  [data-risk="suspicious"] {
+    --risk-color: #f59e0b;
+    --risk-fg: #ffc353;
+    --risk-bg: #423525;
+  }
+
+  [data-risk="malicious"] {
+    --risk-color: #ef4444;
+    --risk-fg: #ffaaaa;
+    --risk-bg: #442c39;
+  }
+
+  .result-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    transition: grid-template-rows 300ms ease, opacity 230ms ease, margin-top 300ms ease;
+  }
+
+  .result-reveal[data-visible="true"] {
+    grid-template-rows: 1fr;
+    margin-top: 1rem;
+    opacity: 1;
+  }
+
+  .finding-icon {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#403626] text-[#ffc353];
+  }
+
+  .scan-illustration {
+    background-image: radial-gradient(ellipse at center, #173d3e50, transparent 72%);
+  }
+}
+
+@keyframes reveal-technical {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.technical-details[open] .technical-content {
+  animation: reveal-technical 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
