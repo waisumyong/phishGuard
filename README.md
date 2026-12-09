@@ -20,3 +20,10 @@ For a production build, run `npm run lint`, `npm run typecheck`, `npm run build`
 Scanning evaluates the supplied text without opening the destination. A low score is a heuristic result. Domain age, TLS verification, redirects, and server location are displayed as unchecked when live data is unavailable. The route contains TODOs for later threat intelligence integrations.
 
 Saving a scan is optional. The API excludes credentials, query parameters, and fragments from the returned URL, which is the URL saved and copied by the app. Saved records are held in browser storage.
+
+## Additional workspace pages
+
+- `/email-scanner` reads pasted email source or a local `.eml` file. It extracts plain-text links, checks reported authentication headers, and reads declared attachment names without decoding or opening attachments. Optional history entries save only a timestamp and finding count.
+- `/threat-intelligence` parses domains, IP addresses, and URLs and checks bundled documentation examples. External providers remain unconfigured.
+- `/model-evaluation` calculates metrics from synthetic confusion matrices and exports an illustrative CSV. The app uses no trained model.
+- `/login`, `/register`, and `/forgot-password` demonstrate account flows with fixed sample data. Only the demo session flag can be persisted.

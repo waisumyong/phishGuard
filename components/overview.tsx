@@ -99,7 +99,7 @@ export function Overview() {
             <p className="mt-1 text-[11px] text-muted">Detection services</p>
           </div>
           <StatusMetric label="Rule-Based Engine" status="Available" available />
-          <StatusMetric label="Threat Intelligence" status="Planned" />
+          <StatusMetric label="Threat Intelligence" status="Local lookup" available />
           <StatusMetric label="Machine Learning Engine" status="Planned" />
           <StatusMetric label="Engine Version" status="v1.0" />
         </section>
@@ -156,8 +156,8 @@ function ActivityChart({ activity }: { activity: Activity[] }) {
         <polyline points={highRiskPoints} fill="none" stroke="#fb6d70" strokeWidth="2" strokeLinejoin="round" />
         {activity.map(({ day, total, highRisk }, index) => (
           <g key={index}>
-            <circle cx={xAt(index)} cy={yAt(total)} r="3.1" fill="#1c2738" stroke="#26d7a1" strokeWidth="1.6"><title>{day}: {total} total scans</title></circle>
-            <circle cx={xAt(index)} cy={yAt(highRisk)} r="2.9" fill="#1c2738" stroke="#fb6d70" strokeWidth="1.6"><title>{day}: {highRisk} high-risk scans</title></circle>
+            <circle cx={xAt(index)} cy={yAt(total)} r="3.1" fill="#1c2738" stroke="#26d7a1" strokeWidth="1.6"><title>{day + ": " + total + " total scans"}</title></circle>
+            <circle cx={xAt(index)} cy={yAt(highRisk)} r="2.9" fill="#1c2738" stroke="#fb6d70" strokeWidth="1.6"><title>{day + ": " + highRisk + " high-risk scans"}</title></circle>
             {(index === activity.length - 1 || (index % axisInterval === 0 && index <= activity.length - axisInterval)) && (
               <text x={xAt(index)} y={bottom + 21} fill="#9baac0" fontSize="11" textAnchor="middle">{day}</text>
             )}
