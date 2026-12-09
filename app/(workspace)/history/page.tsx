@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { EmailHistory } from "@/components/email-history";
 import { PageHeader } from "@/components/page-header";
 import { ScanHistory } from "@/components/scan-history";
 
@@ -15,10 +16,11 @@ export default async function HistoryPage({ searchParams }: { searchParams: Prom
       <PageHeader
         section="Investigation Records"
         title="Scan History"
-        description="Review and manage the URL scans saved in this browser."
+        description="Review URL scans and email summaries saved in this browser."
         action={<Link href="/" className="button button-primary"><Plus size={17} aria-hidden="true" /> New Scan</Link>}
       />
       <ScanHistory key={selected ?? "history"} initialSelection={selected} />
+      <EmailHistory />
     </>
   );
 }
